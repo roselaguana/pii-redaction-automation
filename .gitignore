@@ -1,0 +1,28 @@
+# Secrets — NEVER commit
+credentials.json
+token.json
+token.json.expired-*
+*.pem
+.env
+.env.*
+
+# Python virtualenv
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Real-PII test data (raw receipts with confirmation codes etc.)
+test_data/
+
+# Internal Claude project notes (personal context, not for public repo)
+CLAUDE.md
+
+# OS / editor cruft
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary redaction working files
+.*.tmp.pdf
