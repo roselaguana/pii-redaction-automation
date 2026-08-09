@@ -135,3 +135,7 @@ origin. Not needed to use the tool.
 classify-redact-verify pattern is straightforward to extend: add a new detection
 string in `_detect_airline()`, a new pattern list, and a new `_redact_<airline>()`
 function following the existing structure.
+
+## License
+
+[Apache License 2.0](LICENSE).
