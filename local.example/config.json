@@ -1,0 +1,9 @@
+{
+  "my_email": "you@example.com",
+  "imessage_to": "+15555550100",
+  "output_dir": "~/Receipts/2026",
+  "bag_inbox": "~/Receipts/Bag Receipts Inbox",
+  "file_prefix": "XX",
+  "greeting": "Hello!",
+  "aliases": {"TRI": "Johnson City"}
+}

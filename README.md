@@ -68,6 +68,33 @@ re-extracting the text layer after processing; the visual output looked correct.
 
 In production use across multiple cities since May 2026.
 
+### v0.3: the watcher (October 2026)
+
+The tool above needed a manual step: open the receipt in Gmail, Print, Save as PDF.
+Removing that step broke it. A receipt rendered by a machine has a different layout,
+and the redaction rules were tied to the Gmail Print layout. Tested on real receipts
+before building: a rendered United receipt kept its previous ticket number and the
+whole mileage block; a rendered Delta receipt kept everything.
+
+So the watcher redacts the email itself, before it becomes a PDF:
+
+- `html_redact.py` reads each sensitive value once from the email text, removes it
+  everywhere it appears (links included), blanks the mileage section, strips every
+  link and image, then renders. A value that is gone from the source cannot hide in
+  a PDF's text layer.
+- `verify_pdf()` is a gate, not a report. Every collected value and a set of generic
+  shapes (13-digit ticket numbers, loyalty numbers, seat assignments) must be absent
+  from the rendered PDF. A receipt that fails is never drafted.
+- `auto_reimburse.py` runs every 15 minutes (launchd). It picks up ticket receipts and
+  bag purchases (skipping Wi-Fi and other add-ons), plus bag-receipt PDFs dropped in a
+  local folder, matches each to the trip's sign-up thread by city or airport alias,
+  and builds or updates one reply-all draft per trip. Then one iMessage: ready, or
+  needs you. It never sends email.
+- `tests/test_html_redact.py`: synthetic receipts shaped like the real ones.
+
+Personal settings (address, phone, folders, airport aliases) live in `local/`, which
+is gitignored. `local.example/config.json` shows the shape.
+
 ---
 
 ## Stack

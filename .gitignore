@@ -26,3 +26,6 @@ CLAUDE.md
 
 # Temporary redaction working files
 .*.tmp.pdf
+
+# auto_reimburse personal data: config, state, logs, dry-run PDFs
+local/

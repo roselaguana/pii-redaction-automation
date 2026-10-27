@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Copy to ~/Library/LaunchAgents/, replace PROJECT_DIR, then:
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.auto-reimburse.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.auto-reimburse</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>PROJECT_DIR/.venv/bin/python</string>
+    <string>-W</string><string>ignore</string>
+    <string>PROJECT_DIR/auto_reimburse.py</string>
+  </array>
+  <key>WorkingDirectory</key><string>PROJECT_DIR</string>
+  <key>StartInterval</key><integer>900</integer>
+  <key>StandardOutPath</key><string>PROJECT_DIR/local/launchd.log</string>
+  <key>StandardErrorPath</key><string>PROJECT_DIR/local/launchd.log</string>
+</dict>
+</plist>
