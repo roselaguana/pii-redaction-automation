@@ -44,6 +44,8 @@ TEXT_PATTERNS = [
     (re.compile(r"\b([A-Z]{3}-[A-Z]{3})\s+\d{1,2}[A-K]\b"), r"\1 " + MARK),
     # booking class code: "United Economy (W)"
     (re.compile(r"(Class:[^()<]*)\([A-Z]\)"), r"\1(" + MARK + ")"),
+    # Delta fare calculation line: its fare basis codes encode the booking class
+    (re.compile(r"(Fare Details:).*"), r"\1 " + MARK),
     # loyalty status
     (re.compile(r"\bPremier\s+(?:Silver|Gold|Platinum|1K)\b"), MARK),
     (re.compile(r"\b(?:Silver|Gold|Platinum|Diamond)\s+Medallion\b"), MARK),
@@ -59,6 +61,7 @@ LEAK_PATTERNS = [
     re.compile(r"Sky[Mm]iles(?:®)?\s*(?:Number:?|#)\s*\d"),
     re.compile(r"Frequent Flyer:\s*(?!\[redacted\])\S"),
     re.compile(r"\b[A-Z]{3}-[A-Z]{3}\s+\d{1,2}[A-K]\b"),
+    re.compile(r"Fare Details:\s*(?!\[redacted\])\S"),
     re.compile(r"MileagePlus Accrual Details"),
     re.compile(r"Award Miles"),
 ]

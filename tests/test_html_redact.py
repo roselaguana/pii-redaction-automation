@@ -31,6 +31,7 @@ DELTA = """<html><body>
 <td>Name: EXAMPLE PERSON</td><td>SkyMiles #9123456789</td>
 <td>FLIGHT</td><td>SEAT</td><td>DELTA 101</td><td>23A</td><td>DELTA 2202</td><td>8D</td>
 <td>Ticket #:</td><td>0067654321098</td><td>$123.45 USD</td>
+<td>Fare Details: BOS DL X/ATL DL MSP123.45QAVNA0IL USD123.45END ZP BOSATL</td>
 </body></html>"""
 
 failures = 0
@@ -68,6 +69,7 @@ check("delta: confirmation code gone", "K4M8RT" not in out)
 check("delta: SkyMiles number gone", "9123456789" not in out)
 check("delta: ticket number gone", "0067654321098" not in out)
 check("delta: seats gone, flight numbers kept", "23A" not in text and "8D" not in text.split() and "DELTA 101" in text)
+check("delta: fare line gone, label kept", "QAVNA0IL" not in out and "Fare Details: [redacted]" in text)
 check("delta: name and amount kept", "EXAMPLE PERSON" in text and "$123.45 USD" in text)
 check("delta: gate passes on the redacted text", H.verify_pdf(text, [], secrets) == [])
 
@@ -75,6 +77,7 @@ check("delta: gate passes on the redacted text", H.verify_pdf(text, [], secrets)
 _, secrets = H.redact_html(UNITED, "")
 check("gate: unredacted text fails", H.verify_pdf(visible(UNITED), [], secrets) != [])
 check("gate: any link fails", H.verify_pdf("clean text", [{"uri": "https://example.com"}], set()) != [])
+check("gate: an unredacted fare line fails", H.verify_pdf("Fare Details: BOS DL MSP", [], set()) != [])
 check("gate: a stray 13-digit number fails", H.verify_pdf("ref 0161111111111", [], set()) != [])
 
 print(f"\n{failures} failed")
